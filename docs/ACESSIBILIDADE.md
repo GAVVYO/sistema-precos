@@ -18,7 +18,7 @@ Se o navegador bloquear o armazenamento, o ajuste vale na sessão e um aviso exp
 
 O link **Pular para o conteúdo** aparece ao receber foco. O conteúdo principal recebe foco nas mudanças de página, e o título identifica a tela. Menus do cabeçalho funcionam como expansões com Tab e Esc. Janelas mantêm o ciclo de Tab/Shift+Tab e devolvem o foco ao acionador ao fechar, inclusive na leitura ampliada sobre os detalhes da OS.
 
-Na alça da navegação, um clique abre **Posicionar navegação**, com topo, posição flutuante à esquerda/direita e deslocamento em passos. As setas continuam movendo a barra; Home retorna ao topo. O arraste mantém identificação do ponteiro e cancela o estado temporário ao perder captura ou foco da janela.
+O dock amplia o ícone com foco do teclado e mostra o nome; em toque e celular o nome fica sempre escrito. Movimento reduzido desliga lupa e pulo.
 
 Agenda mantém **Reagendar** como alternativa ao arraste. O quadro de ordens mantém **Mover para…** e as próximas ações conforme permissão e conexão. Não foram alterados serviços, domínio nem dados da demonstração.
 
@@ -46,7 +46,7 @@ Resultado: typecheck, lint, 48 testes e build de 14 páginas passaram. As varred
 
 - **Linguagem**: termos do dia a dia ("Serviço", "Pronto", "Começar", "Falta pagar", "Sem internet"); mensagens de erro dizem o que fazer.
 - **Nomes sempre escritos**: abas, Avisos, Minha conta e botões de ação têm texto visível; nos casos em que o texto some por espaço (celular, menu lateral recolhido), o nome acessível continua e contém o texto visível (WCAG 2.5.3: "Minha conta — nome, cargo", "Ajustes — Configurações").
-- **Alternativas ao arraste** (WCAG 2.5.7): mão de obra e quantidade aceitam clique e digitação; menu lateral por Minha conta e por Posicionar navegação; bandeja pelo ⋯; mudar etapa pelo botão do cartão e por "Mudar etapa".
+- **Alternativas ao arraste** (WCAG 2.5.7): mão de obra e quantidade aceitam clique e digitação; menu lateral por Minha conta; bandeja pelo ⋯; mudar etapa pelo botão do cartão e por "Mudar etapa".
 - **Alvos** (WCAG 2.5.8): alça de arrastar com 24 px; caixinha de seleção afastada da alça; nome em "Quem falta pagar" com 32 px de altura.
 - **Formulários**: Novo serviço mostra de uma vez os campos que faltam, com `aria-invalid` e mensagem ligada ao campo; troco com resultado em `aria-live`. Formas de pagamento são rádios de verdade (setas trocam).
 - **Tour de primeira vez**: `role="dialog"`, foco no botão principal, Esc/✕/Pular encerram, ← → navegam; não abre por baixo de uma janela e não captura o Esc dela.

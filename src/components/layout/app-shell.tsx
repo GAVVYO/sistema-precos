@@ -2,7 +2,7 @@
 
 import { writePref } from "@/lib/prefs";
 import {
-  Bell, CalendarClock, ChevronDown, CircleDollarSign, FlaskConical, Lightbulb, Lock, MonitorPlay, PanelLeft, PanelTop, Settings2, LogOut, PackageX, Plus, RotateCcw, Wifi, WifiOff, Wrench,
+  Bell, CalendarClock, ChevronDown, CircleDollarSign, FlaskConical, Lightbulb, Lock, MonitorPlay, PanelBottom, PanelLeft, Settings2, LogOut, PackageX, Plus, RotateCcw, Wifi, WifiOff, Wrench,
 } from "lucide-react";
 import Link from "next/link";
 import { setNavMode, SideNavigation, useNavMode } from "./side-navigation";
@@ -247,7 +247,6 @@ function Notifications() {
 function Header() {
   const { settings, user, membership, connection, online, can, openNewOrder } = useApp();
   const router = useRouter();
-  const modules = useVisibleModules();
   const pref = `${membership.workshopId}:${user.id}`;
   const nav = useNavMode(pref);
   // Encolhe as cápsulas ao rolar (como as barras do iOS 26).
@@ -276,7 +275,7 @@ function Header() {
   return (
     <header className={cx("island-header no-print", compact && "is-compact", nav.side && "is-side")}>
       {/* Ilha flutuante (referência: Liquid Glass do macOS Tahoe/iOS 26 e barras flutuantes do Safari 26):
-          três cápsulas sobre a página — oficina, menu e ferramentas. Encolhem ao rolar. */}
+          cápsulas sobre a página — oficina, busca e ferramentas (o menu é o dock, embaixo). Encolhem ao rolar. */}
         {!nav.side && <Link href="/inicio" className="island island-brand app-brand">
           <span className="sr-only">Ir para o Hoje: </span>
           {settings.logoDataUrl ? (
@@ -291,7 +290,6 @@ function Header() {
           </span>
         </Link>}
       <div className="island-search-slot"><OrderSearch /></div>
-      {!nav.side && <PersonalNavigation modules={modules} preferenceKey={pref} />}
       <div className="island island-actions">
         <div className="island-tools">
           {can("os.create") && settings.activeModules.includes("orders") && (
@@ -330,8 +328,8 @@ function Header() {
                 </div>
                 {nav.wide && (
                   <button type="button" role="menuitem" className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm hover:bg-slate-50" onClick={() => { close(); setNavMode(pref, nav.side ? "top" : "side"); }}>
-                    {nav.side ? <PanelTop className="size-4" aria-hidden /> : <PanelLeft className="size-4" aria-hidden />}
-                    {nav.side ? "Menu no topo" : "Menu na lateral"}
+                    {nav.side ? <PanelBottom className="size-4" aria-hidden /> : <PanelLeft className="size-4" aria-hidden />}
+                    {nav.side ? "Menu em dock" : "Menu na lateral"}
                   </button>
                 )}
                 {can("os.view") && settings.activeModules.includes("orders") && (
@@ -444,6 +442,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
       {!SERVER_MODE && <DemoBar />}
       <Header />
+      {!nav.side && <PersonalNavigation modules={modules} preferenceKey={pref} />}
       <ConnectionBanner />
       <GlobalShortcuts />
       <main ref={main} tabIndex={-1} id="conteudo" className="app-main mx-auto w-full max-w-[1600px] flex-1 px-6 py-6">

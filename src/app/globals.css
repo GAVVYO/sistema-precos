@@ -328,69 +328,6 @@ textarea.ui-control { min-height: 72px; }
   }
 }
 
-/* Navegação pessoal: trilho horizontal e edição explícita da ordem. */
-.personal-navigation { border-bottom: 1px solid var(--border); }
-.personal-nav-inner { display:flex; align-items:center; gap:16px; max-width:1600px; margin:auto; padding:8px 24px; }
-.personal-nav-track { display:flex; flex:1; min-width:0; align-items:center; gap:4px; overflow-x:auto; scrollbar-width:thin; padding:3px; }
-.personal-nav-item { flex-shrink:0; position:relative; border-radius:8px; color:var(--muted); transition:background-color 150ms,color 150ms; }
-.personal-nav-item > a, .personal-nav-drag { display:flex; align-items:center; gap:8px; padding:10px 12px; font-size:0.875rem; font-weight:650; white-space:nowrap; border-radius:8px; }
-.personal-nav-icon { display:flex; transition:transform 160ms; }
-.personal-nav-item:hover { background:var(--bg); color:var(--text); }
-.personal-nav-item:hover .personal-nav-icon { transform:translateY(-1px); }
-.personal-nav-item.is-active { color:var(--primary); background:var(--color-primary-soft); }
-.personal-nav-item.is-active:after { content:''; position:absolute; bottom:3px; left:calc(50% - 8px); width:16px; height:2px; border-radius:2px; background:var(--primary); }
-.personal-nav-item.is-editing { border:1px dashed var(--border); background:var(--surface); }
-.personal-nav-item.is-editing:after { display:none; }
-.personal-nav-item.is-over { outline:2px solid var(--primary); outline-offset:1px; }
-.personal-nav-item.is-dragging { opacity:.35; }
-.personal-nav-drag { cursor:grab; touch-action:none; padding-bottom:4px; }
-.personal-nav-drag:active { cursor:grabbing; }
-.personal-nav-arrows { display:flex; justify-content:center; gap:12px; padding-bottom:5px; }
-.personal-nav-arrows button { display:flex; align-items:center; justify-content:center; width:32px; height:26px; border-radius:4px; color:var(--primary); }
-.personal-nav-arrows button:hover:not(:disabled) { background:var(--color-primary-soft); }
-.personal-nav-arrows button:disabled { opacity:.25; cursor:default; }
-.personal-nav-help { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; max-width:1600px; margin:auto; padding:0 28px 12px; font-size:0.75rem; color:var(--muted); }
-.personal-nav-help button { display:flex; gap:6px; align-items:center; color:var(--primary); font-weight:600; }
-.personal-nav-preview { display:flex; align-items:center; gap:8px; width:max-content; border-radius:8px; padding:12px 16px; background:var(--surface); color:var(--primary); box-shadow:0 8px 24px rgb(18 32 53 / 18%); font-weight:650; }
-@media(max-width:767px) { .personal-nav-inner { gap:8px; padding:8px 12px; } .personal-nav-item > a,.personal-nav-drag { padding-inline:10px; } .personal-nav-help { padding-inline:16px; } }
-@media(prefers-reduced-motion:reduce) { .personal-nav-item,.personal-nav-icon { transition:none; } }
-
-/* Barra livre: alça permanente e ajustes recolhidos. */
-.movable-nav-slot { min-height:64px; background:var(--surface); border-bottom:1px solid var(--border); }
-.movable-nav-frame { display:flex; align-items:center; gap:2px; background:var(--surface); color:var(--text); padding:0 12px; }
-.movable-nav-content { flex:1; min-width:0; }
-.movable-nav-frame .personal-navigation { border:0; }
-.movable-nav-frame .personal-nav-inner { padding:8px 0; gap:8px; }
-.nav-move-handle { display:flex; align-items:center; justify-content:center; width:32px; min-height:44px; flex-shrink:0; color:var(--muted); border-radius:6px; cursor:grab; touch-action:none; }
-.nav-move-handle:hover { background:var(--color-primary-soft); color:var(--primary); }
-.nav-move-handle:active { cursor:grabbing; }
-.nav-floating { position:fixed; z-index:60; width:min(920px,calc(100vw - 16px)); max-height:calc(100dvh - 16px); border-radius:12px; box-shadow:0 12px 36px rgb(18 32 53 / 22%); padding:4px 8px; }
-.nav-floating.nav-vertical { width:min(232px,calc(100vw - 16px)); display:grid; grid-template-columns:1fr auto; align-items:start; }
-.nav-vertical .nav-move-handle { width:100%; justify-content:flex-start; padding-left:8px; min-height:36px; }
-.nav-vertical .movable-nav-content { grid-column:1 / -1; grid-row:2; max-height:calc(100dvh - 72px); overflow:auto; }
-.nav-vertical .personal-nav-track { flex-direction:column; align-items:stretch; overflow:visible; }
-.nav-vertical .personal-nav-inner { display:block; }
-.nav-vertical .personal-nav-item > a { min-height:44px; }
-.nav-vertical .personal-nav-help { padding:8px; }
-.nav-options { position:relative; flex-shrink:0; }
-.nav-vertical .nav-options { grid-column:2; grid-row:1; }
-.nav-options summary { list-style:none; display:flex; justify-content:center; align-items:center; width:36px; height:44px; border-radius:6px; cursor:pointer; color:var(--muted); }
-.nav-options summary::-webkit-details-marker { display:none; }
-.nav-options summary:hover,.nav-options[open] summary { background:var(--bg); color:var(--primary); }
-.nav-options-panel { position:absolute; right:0; top:100%; z-index:70; width:232px; max-width:calc(100vw - 24px); padding:6px; background:var(--surface); border-radius:10px; box-shadow:0 8px 28px rgb(18 32 53 / 20%); }
-.nav-options-panel button { display:block; width:100%; padding:10px; text-align:left; border-radius:6px; font-size:0.875rem; }
-.nav-options-panel button:hover { background:var(--color-primary-soft); color:var(--primary); }
-.nav-options-panel hr { margin:6px; border-color:var(--border); }
-.nav-vertical .nav-options-panel { right:0; }
-.nav-moving { user-select:none; }
-.nav-options-panel { max-height:min(280px,calc(100dvh - 24px)); overflow:auto; }
-.nav-menu-up .nav-options-panel { top:auto; bottom:100%; }
-.movable-nav-slot:has(.nav-floating) { min-height:0; border-bottom:0; }
-.nav-dock-target { position:absolute; top:100%; left:12px; right:12px; height:54px; display:flex; align-items:center; justify-content:center; background:var(--color-primary-soft); color:var(--primary); border:1px dashed var(--primary); border-radius:8px; pointer-events:none; font-size:0.875rem; font-weight:600; animation:nav-target-in 140ms ease-out; }
-@keyframes nav-target-in { from { opacity:.4; transform:translateY(-4px); } to { opacity:1; transform:none; } }
-.movable-nav-frame:not(.nav-moving) .personal-nav-item { animation:nav-target-in 160ms ease-out; }
-@media(prefers-reduced-motion:reduce) { .nav-dock-target,.movable-nav-frame .personal-nav-item { animation:none; } }
-
 /* Painel personalizável do Início (react-grid-layout). Fora da edição, sem moldura extra. */
 .widget-frame { position: relative; height: 100%; }
 .widget-content { height: 100%; overflow: auto; border-radius: 12px; }
@@ -428,7 +365,7 @@ html[data-text-size="larger"] { font-size: 150%; }
 .ui-button { min-height: 2.75rem; height: auto; padding-block: .5rem; white-space: normal; }
 .ui-control { min-height: 2.75rem; height: auto; max-width: 100%; min-width: 0; padding-block: .5rem; }
 .app-topbar .ui-button { min-height: 2.75rem; height: auto; }
-.dialog-close, .reading-trigger, .nav-move-handle { min-width: 44px; min-height: 44px; }
+.dialog-close, .reading-trigger { min-width: 44px; min-height: 44px; }
 /* A tabela ocupa a largura do cartão; quem rola na horizontal é o contêiner (UI UX Pro Max, regra 71). */
 .data-table { display: table; width: 100%; }
 :where(div, section):has(> .data-table) { overflow-x: auto; }
@@ -461,7 +398,7 @@ html[data-spacing="comfortable"] body { line-height: 1.65; letter-spacing: .04em
 html[data-spacing="comfortable"] :is(p, dd, li, label, input, select, textarea, button) { line-height: 1.65; }
 html[data-spacing="comfortable"] p + p { margin-top: 2em; }
 html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-html[data-motion="reduce"] :is(.metric-select:hover, .appointment-chip:hover, .personal-nav-item:hover .personal-nav-icon, .ui-button:active:not(:disabled)) { transform: none; }
+html[data-motion="reduce"] :is(.metric-select:hover, .appointment-chip:hover, .ui-button:active:not(:disabled)) { transform: none; }
 html[data-contrast="more"] { --bg: #fff; --surface: #fff; --text: #101827; --muted: #26394f; --border: #596a7e; --warning: #853a04; --success: #12662e; --danger: #991b1b; }
 html[data-contrast="more"] :is(.metric-card-note, .metric-card-icon, .app-topbar [class*="opacity-"]) { opacity: 1; }
 html[data-contrast="more"] .metric-card-note { background: transparent; border: 1px solid currentColor; }
@@ -510,11 +447,10 @@ html:not([data-text-size="default"])[data-text-size] .truncate { white-space: no
 @media (forced-colors: active) {
   :focus-visible { outline-color: Highlight; }
   .ui-button, .ui-control, .metric-card, .reading-trigger, .accessibility-sizes label { border: 1px solid ButtonText; }
-  .personal-nav-item.is-active { outline: 2px solid Highlight; }
   .accessibility-sizes label:has(:checked) { outline: 2px solid Highlight; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.metric-select:hover, .appointment-chip:hover, .personal-nav-item:hover .personal-nav-icon, .ui-button:active:not(:disabled)) { transform: none; }
+  :is(.metric-select:hover, .appointment-chip:hover, .ui-button:active:not(:disabled)) { transform: none; }
 }
 
 /* DataTable controla a própria largura (colunas redimensionáveis) e já rola no contêiner. */
@@ -675,19 +611,6 @@ body.is-resizing { cursor: col-resize; user-select: none; }
 .topbar-avatar { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; background: rgb(255 255 255 / 16%); font-size: .8125rem; font-weight: 700; }
 .topbar-avatar-dot { position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 999px; box-shadow: 0 0 0 2px var(--secondary); }
 
-/* Abas do menu: finas, só sublinhado na ativa (sem fundo duplicado). */
-.movable-nav-slot { min-height: 48px; }
-.movable-nav-frame:not(.nav-floating) { padding: 0 16px; }
-.movable-nav-frame:not(.nav-floating) .personal-nav-inner { padding: 0; gap: 4px; }
-.movable-nav-frame:not(.nav-floating) .personal-nav-track { gap: 2px; padding: 0; }
-.movable-nav-frame:not(.nav-floating) .personal-nav-item { border-radius: 0; }
-.movable-nav-frame:not(.nav-floating) .personal-nav-item > a { min-height: 48px; padding: 0 12px; border-radius: 0; font-weight: 600; }
-.movable-nav-frame:not(.nav-floating) .personal-nav-item:hover { background: transparent; color: var(--text); }
-.movable-nav-frame:not(.nav-floating) .personal-nav-item.is-active { background: transparent; }
-.movable-nav-frame:not(.nav-floating) .personal-nav-item.is-active::after { left: 12px; right: 12px; width: auto; bottom: 0; height: 2px; border-radius: 2px 2px 0 0; }
-.movable-nav-frame:not(.nav-floating) .nav-move-handle { order: 2; width: 36px; min-height: 40px; opacity: .55; }
-.movable-nav-frame:not(.nav-floating) .nav-move-handle:hover, .movable-nav-frame:not(.nav-floating) .nav-move-handle:focus-visible { opacity: 1; }
-
 /* Barra de demonstração em uma linha só. */
 .demo-bar { padding-block: 4px; }
 
@@ -728,10 +651,10 @@ html:not([data-text-size="default"])[data-text-size] .app-brand { flex: 1 1 auto
    Referência: Liquid Glass (macOS Tahoe / iOS 26) e barras flutuantes do Safari 26.
    Três cápsulas sobre a página. O "vidro" é funcional (quase sólido + leve desfoque)
    para manter a leitura quando o conteúdo passa por baixo — não é decoração.
-   A aba ativa usa a cor secundária da oficina (personalização preservada). */
+   A cor secundária da oficina marca o item ativo do menu (personalização preservada). */
 .island-header { position: sticky; top: 0; z-index: 30; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; max-width: 1600px; margin: 0 auto; padding: 10px 16px; pointer-events: none; transition: padding 180ms cubic-bezier(.16,1,.3,1); }
 .island-header > * { pointer-events: auto; }
-.island, .island-header .movable-nav-frame:not(.nav-floating) {
+.island {
   background: color-mix(in srgb, var(--surface) 90%, transparent);
   border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
   border-radius: 999px;
@@ -739,7 +662,7 @@ html:not([data-text-size="default"])[data-text-size] .app-brand { flex: 1 1 auto
   color: var(--text);
   transition: box-shadow 180ms, padding 180ms;
 }
-.island-header.is-compact .island, .island-header.is-compact .movable-nav-frame:not(.nav-floating) { box-shadow: 0 10px 30px rgb(23 32 51 / 14%), 0 1px 2px rgb(23 32 51 / 8%), inset 0 1px 0 rgb(255 255 255 / 55%); }
+.island-header.is-compact .island { box-shadow: 0 10px 30px rgb(23 32 51 / 14%), 0 1px 2px rgb(23 32 51 / 8%), inset 0 1px 0 rgb(255 255 255 / 55%); }
 
 /* Cápsula da oficina */
 .island-brand { justify-self: start; display: inline-flex; align-items: center; gap: 10px; max-width: 260px; min-width: 0; padding: 5px 18px 5px 5px; }
@@ -747,24 +670,6 @@ html:not([data-text-size="default"])[data-text-size] .app-brand { flex: 1 1 auto
 .island-brand .app-brand-name { font-size: .9375rem; }
 .island-brand .app-brand-product { color: var(--muted); opacity: 1; }
 .island-brand:hover { border-color: color-mix(in srgb, var(--primary) 40%, var(--border)); }
-
-/* Cápsula do menu (a barra móvel do Codex continua podendo flutuar e encaixar) */
-.island-header .movable-nav-slot { justify-self: center; min-height: 0; background: transparent; border: 0; }
-.island-header .movable-nav-frame:not(.nav-floating) { display: flex; align-items: center; gap: 2px; padding: 4px; }
-.island-header .movable-nav-frame:not(.nav-floating) .personal-navigation { background: transparent; }
-.island-header .movable-nav-frame:not(.nav-floating) .personal-nav-inner { padding: 0; }
-.island-header .movable-nav-frame:not(.nav-floating) .personal-nav-track { gap: 2px; padding: 0; overflow: visible; }
-.island-header .movable-nav-frame:not(.nav-floating) .personal-nav-item { border-radius: 999px; }
-.island-header .movable-nav-frame:not(.nav-floating) .personal-nav-item > a { min-height: 40px; padding: 0 11px; border-radius: 999px; gap: 7px; font-weight: 650; color: var(--muted); transition: background-color 160ms, color 160ms, min-height 180ms; }
-.island-header .movable-nav-frame:not(.nav-floating) .personal-nav-item > a:hover { background: var(--bg); color: var(--text); }
-.island-header .movable-nav-frame:not(.nav-floating) .personal-nav-item.is-active { background: transparent; }
-.island-header .movable-nav-frame:not(.nav-floating) .personal-nav-item.is-active > a { background: var(--secondary); color: var(--secondary-fg); box-shadow: 0 2px 6px rgb(23 32 51 / 18%); }
-.island-header .movable-nav-frame:not(.nav-floating) .personal-nav-item.is-active::after { display: none; }
-.island-header .movable-nav-frame:not(.nav-floating) .personal-nav-item:hover { background: transparent; }
-.island-header .movable-nav-frame:not(.nav-floating) .nav-move-handle { order: 2; width: 32px; min-height: 36px; border-radius: 999px; opacity: .5; }
-.island-header .movable-nav-frame:not(.nav-floating) .nav-move-handle:hover, .island-header .movable-nav-frame:not(.nav-floating) .nav-move-handle:focus-visible { opacity: 1; }
-.personal-nav-more .more-menu-trigger-text { min-height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); padding: 0 12px; }
-.personal-nav-more .more-menu-trigger-text:hover { background: var(--bg); color: var(--text); }
 
 /* Cápsula das ferramentas: busca que cresce ao focar, Nova OS, ícones */
 .island-actions { justify-self: end; display: flex; align-items: center; gap: 4px; padding: 4px; min-width: 0; }
@@ -797,8 +702,6 @@ html:not([data-text-size="default"])[data-text-size] .app-brand { flex: 1 1 auto
 .island-header.is-compact { padding-block: 6px; }
 .island-header.is-compact .island-brand .app-brand-logo { width: 30px; height: 30px; }
 .island-header.is-compact .island-brand .app-brand-product { display: none; }
-.island-header.is-compact .movable-nav-frame:not(.nav-floating) .personal-nav-item > a,
-.island-header.is-compact .personal-nav-more .more-menu-trigger-text,
 .island-header.is-compact .island-actions .order-search,
 .island-header.is-compact .island-actions .topbar-primary { min-height: 34px; height: auto; }
 .island-header.is-compact .island-actions .topbar-primary { height: 34px; }
@@ -817,19 +720,12 @@ html:not([data-text-size="default"])[data-text-size] .app-brand { flex: 1 1 auto
   .island-brand .app-brand-name { font-size: .875rem; }
   .island-actions .order-search-results { left: auto; right: 0; min-width: 0; width: calc(100vw - 24px); }
   .island-brand { max-width: none; }
-  .island-header .movable-nav-slot { position: fixed; left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); bottom: calc(8px + env(safe-area-inset-bottom, 0px)); z-index: 45; justify-self: auto; }
-  .island-header .movable-nav-frame:not(.nav-floating) { justify-content: space-between; }
-  .island-header .movable-nav-frame:not(.nav-floating) .personal-nav-track { flex: 1; justify-content: space-around; overflow-x: auto; }
-  .island-header .movable-nav-frame:not(.nav-floating) .nav-move-handle { display: none; }
   .app-main { padding-bottom: 96px; }
   .tray-dock { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 }
 /* Texto ampliado: as cápsulas empilham em vez de espremer. */
 html:not([data-text-size="default"])[data-text-size] .island-header { grid-template-columns: minmax(0, 1fr) auto; }
-html:not([data-text-size="default"])[data-text-size] .island-header .movable-nav-slot { grid-column: 1 / -1; grid-row: 2; }
-html:not([data-text-size="default"])[data-text-size] .island-header .movable-nav-frame:not(.nav-floating) { border-radius: 24px; flex-wrap: wrap; }
-html:not([data-text-size="default"])[data-text-size] .island-header .movable-nav-frame:not(.nav-floating) .personal-nav-track { flex-wrap: wrap; }
-@media (prefers-reduced-motion: reduce) { .island-header, .island, .island-actions .order-search, .island-header .movable-nav-frame { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .island-header, .island, .island-actions .order-search { transition: none; } }
 .island-actions .order-search > svg { flex-shrink: 0; width: 18px; height: 18px; }
 .island-actions .order-search:not(:focus-within) input { width: 0; min-width: 0; padding: 0; color: transparent; }
 .island-brand { overflow: hidden; }
@@ -846,11 +742,10 @@ html { scroll-padding-top: 84px; }
 .island-header { width: 100%; }
 
 /* ---------- Plano sem treino, passo 3: caminho principal visível ----------
-   Duas linhas: oficina · busca (campo sempre aberto) · ações; abaixo, as abas, sempre com nome. */
-.island-header { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand search tools" "nav nav nav"; row-gap: 8px; }
+   Duas linhas: oficina · busca (campo sempre aberto) · ações; o menu fica no dock, embaixo. */
+.island-header { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand search tools"; row-gap: 8px; }
 .island-header > .island-brand { grid-area: brand; }
 .island-header > .island-search-slot { grid-area: search; display: flex; justify-content: center; min-width: 0; }
-.island-header > .movable-nav-slot { grid-area: nav; }
 .island-header > .island-actions { grid-area: tools; }
 .island-search-slot .order-search { order: 0; flex: 0 1 520px; width: auto; min-width: 0; min-height: 46px; margin: 0; padding: 0 14px; gap: 10px; border: 1px solid var(--border); border-radius: 999px; background: color-mix(in srgb, var(--surface) 92%, transparent); color: var(--text); box-shadow: 0 6px 20px rgb(23 32 51 / 10%), 0 1px 2px rgb(23 32 51 / 6%); grid-column: auto; }
 .island-search-slot .order-search:hover { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); }
@@ -860,7 +755,6 @@ html { scroll-padding-top: 84px; }
 .island-search-slot .order-search input::placeholder { color: var(--muted); opacity: 1; }
 .island-search-slot .order-search kbd { color: var(--muted); border-color: var(--border); font-size: .75rem; opacity: 1; }
 .island-search-slot .order-search-results { left: 0; right: 0; min-width: 0; top: calc(100% + 8px); }
-.island-header .movable-nav-slot { justify-self: center; }
 /* Ferramentas com nome escrito. */
 .island-actions .topbar-labeled, .island-actions .accessibility-trigger { width: auto; padding: 0 12px; gap: 6px; font-size: .875rem; font-weight: 600; }
 .island-actions .accessibility-trigger-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
@@ -878,7 +772,7 @@ html { scroll-padding-top: 84px; }
   .island-actions .topbar-account .topbar-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 @media (max-width: 1000px) {
-  .island-header { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand tools" "search search" "nav nav"; }
+  .island-header { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand tools" "search search"; }
   .island-search-slot .order-search { flex-basis: 100%; }
   .island-search-slot .order-search kbd { display: none; }
 }
@@ -890,21 +784,14 @@ html { scroll-padding-top: 84px; }
   .island-actions .topbar-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .island-actions .topbar-primary { padding-inline: 12px; }
   .island-search-slot .order-search { min-height: 44px; }
-  .island-header .movable-nav-frame:not(.nav-floating), .island-header .movable-nav-frame:not(.nav-floating) :is(.movable-nav-content, .personal-navigation, .personal-nav-inner) { width: 100%; }
-  .island-header .movable-nav-frame:not(.nav-floating) .personal-nav-track { justify-content: space-between; gap: 0; }
   .tray-dock { left: auto; right: 8px; width: auto; }
-  .island-header .movable-nav-slot { justify-self: stretch; }
-  .island-header .movable-nav-frame:not(.nav-floating) .personal-nav-item { flex: 1 1 0; min-width: 0; }
-  .island-header .movable-nav-frame:not(.nav-floating) .personal-nav-item > a { flex-direction: column; justify-content: center; gap: 2px; min-height: 54px; padding: 4px 2px; border-radius: 16px; font-size: .75rem; }
-  .island-header .movable-nav-frame:not(.nav-floating) .personal-nav-more .more-menu-trigger-text { flex-direction: column; gap: 2px; min-height: 54px; width: 100%; justify-content: center; border: 0; background: transparent; font-size: .75rem; padding: 4px 2px; }
-  .island-header .movable-nav-frame:not(.nav-floating) .personal-nav-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 }
 .peek-footer { flex-wrap: wrap; }
 .peek-footer .peek-full { flex: 1 1 auto; }
 /* Ilha em duas linhas: foco e painel lateral não podem ficar escondidos atrás dela (WCAG 2.4.11). */
-html { scroll-padding-top: 140px; }
-.order-peek { top: 138px; max-height: calc(100dvh - 154px); }
-@media (max-width: 1000px) { html { scroll-padding-top: 196px; } }
+html { scroll-padding-top: 84px; scroll-padding-bottom: 104px; }
+.order-peek { top: 84px; max-height: calc(100dvh - 100px); }
+@media (max-width: 1000px) { html { scroll-padding-top: 140px; } }
 @media (max-width: 767px) { html { scroll-padding-top: 124px; scroll-padding-bottom: 96px; } }
 /* Passo 4: campo digitável do ajuste por arrasto. */
 .scrub-input { width: 7.5rem; cursor: text; border: 1px solid var(--primary); background: var(--surface); color: var(--text); outline: none; font: inherit; font-weight: 600; }
@@ -1059,9 +946,6 @@ html { scroll-padding-top: 140px; }
 :root:has(.with-sidebar) .order-peek { top: 76px; max-height: calc(100dvh - 92px); }
 .with-sidebar .app-main { max-width: 1600px; }
 /* Alvos de soltar */
-.nav-side-target { position: fixed; z-index: 59; top: 12px; bottom: 12px; left: 12px; width: 236px; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--primary); border-radius: 22px; background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); font-weight: 700; text-align: center; padding: 16px; pointer-events: none; animation: side-target-in 200ms cubic-bezier(.16,1,.3,1); }
-.nav-side-target span { writing-mode: horizontal-tb; }
-@keyframes side-target-in { from { opacity: 0; transform: translateX(-24px); } }
 .side-dock-top { position: fixed; z-index: 59; top: 12px; left: 50%; transform: translateX(-50%); padding: 14px 28px; border: 2px dashed var(--primary); border-radius: 999px; background: color-mix(in srgb, var(--primary) 12%, var(--surface)); color: var(--primary); font-weight: 700; pointer-events: none; animation: tour-fade 160ms ease-out; }
 /* Estouro da logo ao chegar na lateral: anel + partículas. */
 .side-burst { position: absolute; inset: 0; pointer-events: none; }
@@ -1079,8 +963,8 @@ html { scroll-padding-top: 140px; }
 /* Transição topo ↔ lateral (View Transitions API). Os nomes só existem durante a troca. */
 html[data-nav-switch] .island-brand .app-brand-logo, html[data-nav-switch] .side-brand-logo .app-brand-logo { view-transition-name: brand-logo; }
 html[data-nav-switch] .island-brand .app-brand-name, html[data-nav-switch] .side-brand .app-brand-name { view-transition-name: brand-name; }
-html[data-nav-switch] .island-header .movable-nav-slot { view-transition-name: top-nav; }
 html[data-nav-switch] .side-nav { view-transition-name: side-nav; }
+html[data-nav-switch] .dock { view-transition-name: top-nav; }
 html[data-nav-switch] .island-search-slot { view-transition-name: top-search; }
 html[data-nav-switch] .island-actions { view-transition-name: top-tools; }
 html[data-nav-switch] #conteudo { view-transition-name: main-content; }
@@ -1102,8 +986,8 @@ html[data-nav-switch="side"]::view-transition-old(top-nav):only-child { animatio
 html[data-nav-switch="top"]::view-transition-new(top-nav):only-child { animation: vt-top-in 460ms cubic-bezier(.16,1,.3,1) both; }
 @keyframes vt-side-in { from { transform: translateX(-115%); opacity: .4; } }
 @keyframes vt-side-out { to { transform: translateX(-115%); opacity: .2; } }
-@keyframes vt-top-out { to { transform: translate(-40%, -20px) scale(.6); opacity: 0; } }
-@keyframes vt-top-in { from { transform: translateY(-24px) scale(.9); opacity: 0; } }
+@keyframes vt-top-out { to { transform: translate(-40%, 20px) scale(.6); opacity: 0; } }
+@keyframes vt-top-in { from { transform: translateY(24px) scale(.9); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .side-nav, .with-sidebar, .side-nav-item { transition: none; animation: none; }
   .side-brand[data-pop] .side-brand-logo .app-brand-logo, .side-brand[data-pop] .side-burst::before, .side-brand[data-pop] .side-burst i { animation: none; }
@@ -1149,16 +1033,14 @@ html[data-vt="close"]::view-transition-old(root) { display: block; animation: vt
 @keyframes vt-dim-in { from { opacity: 0; } }
 @keyframes vt-fade-out { to { opacity: 0; } }
 /* 4a. Pílula da aba ativa desliza até a aba nova. */
-.personal-nav-track, .side-nav-list { position: relative; }
+.side-nav-list { position: relative; }
 .nav-pill { position: absolute; top: 0; left: 0; z-index: 0; border-radius: 999px; background: var(--secondary); box-shadow: 0 2px 8px rgb(23 32 51 / 18%); pointer-events: none; }
 .side-nav-list .nav-pill { border-radius: 14px; }
 .nav-pill[data-ready] { transition: transform 420ms cubic-bezier(.34,1.25,.64,1), width 420ms cubic-bezier(.34,1.25,.64,1), height 300ms ease; }
-.personal-nav-item, .side-nav-item { position: relative; z-index: 1; }
-.island-header .movable-nav-frame:not(.nav-floating) .personal-nav-track:has(.nav-pill) .personal-nav-item.is-active > a,
+.side-nav-item { position: relative; z-index: 1; }
 .side-nav-list:has(.nav-pill) .side-nav-item.is-active { background: transparent; box-shadow: none; }
 .side-nav-list:has(.nav-pill) .side-nav-item.is-active { color: var(--secondary-fg); }
-/* A pílula só vale no menu do topo encaixado e na lateral; flutuante mantém o destaque próprio. */
-.nav-floating .nav-pill { display: none; }
+/* A pílula vale na barra lateral. */
 /* 4b. Troca de oficina: a cor nova varre a tela a partir da logo. */
 html[data-vt="workshop"]::view-transition-old(root) { display: block; animation: none; }
 html[data-vt="workshop"]::view-transition-new(root) { animation: vt-reveal 720ms cubic-bezier(.65,0,.35,1) both; }
@@ -1276,7 +1158,7 @@ html[data-motion="reduce"] .pay-stage *::before, html[data-motion="reduce"] .pay
 /* ---------- Leveza (17/11): animações mais curtas e sem vidro desfocado ----------
    Medido: o custo maior no Mac era redesenhar o desfoque (backdrop-filter) do cabeçalho e
    do menu ao rolar, e as durações de 420–720 ms davam sensação de lerdeza. Prevalece sobre o acima. */
-.island, .island-header .movable-nav-frame:not(.nav-floating), .island-search-slot .order-search, .side-nav {
+.island, .island-search-slot .order-search, .side-nav {
   -webkit-backdrop-filter: none; backdrop-filter: none;
   background: color-mix(in srgb, var(--surface) 97%, transparent);
 }
@@ -2476,8 +2358,6 @@ html[data-motion="reduce"] .pair-code::after { display: none; }
 .fr-call:active { transform: scale(.96); }
 @media (prefers-reduced-motion: reduce) { .fr-box, .fr-row, .fr-bar > span { animation: none; } }
 html[data-motion="reduce"] :is(.fr-box, .fr-row, .fr-bar > span) { animation: none; }
-.nav-tiny { display: none; }
-@media (max-width: 640px) { .personal-nav-label .nav-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .personal-nav-label .nav-tiny { display: inline; } }
 
 /* Caixa (decisão 81): três abas grandes como as de Serviços, frase do que sobrou e calendário pintado. */
 .cash { display: grid; gap: 16px; }
@@ -2828,3 +2708,51 @@ html[data-motion="reduce"] .ag-item { animation: none !important; }
   .gv-two { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .gv-row { animation: none; } .gv-icon:hover svg { rotate: none; } }
+
+/* ================= Dock (navegação principal, como no macOS) =================
+   Lupa: personal-navigation.tsx escreve --s (escala), --x (deslize) e --grow (quanto o fundo alarga).
+   Só transform anima por quadro (docs/ANIMACOES.md). */
+.dock { position: fixed; left: 0; right: 0; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: flex; align-items: flex-end; gap: 4px; width: max-content; max-width: calc(100vw - 16px); margin-inline: auto; padding: 8px 10px 10px; --grow: 0px; }
+.dock::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(-1 * var(--grow)); right: calc(-1 * var(--grow)); border: 1px solid color-mix(in srgb, var(--border) 85%, transparent); border-radius: 22px; background: color-mix(in srgb, var(--surface) 90%, transparent); box-shadow: 0 12px 36px rgb(23 32 51 / 20%), inset 0 1px 0 rgb(255 255 255 / 55%); backdrop-filter: blur(8px); }
+.dock-item { position: relative; display: flex; flex-direction: column; align-items: center; width: 56px; color: var(--text); --s: 1; --x: 0px; transform: translateX(var(--x)); transition: transform 110ms ease-out; }
+.dock-item:hover, .dock-item:focus-within { z-index: 1; }
+.dock-item .dock-tile { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; min-width: 48px; min-height: 48px; border: 0; border-radius: 13px; color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 35%), 0 3px 8px rgb(23 32 51 / 25%); transform: scale(var(--s)); transform-origin: 50% 100%; transition: transform 110ms ease-out; }
+.dock-more .dock-tile { background: #475569; color: #fff; opacity: 1; }
+.dock-tile svg { width: 26px; height: 26px; }
+/* Nome do app: balão acima do ícone, como no macOS. Continua no DOM para o leitor de tela. */
+.dock-label { position: absolute; left: 50%; bottom: calc(var(--s) * 48px + 20px); transform: translateX(-50%); padding: 4px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: 0 4px 14px rgb(23 32 51 / 16%); font-size: .8125rem; font-weight: 650; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 120ms; }
+.dock-item:hover .dock-label, .dock-item:focus-visible .dock-label, .dock-item:has(:focus-visible) .dock-label { opacity: 1; }
+/* Ponto do app aberto. */
+.dock-item.is-active::after { content: ''; position: absolute; bottom: -7px; left: calc(50% - 2.5px); width: 6px; height: 6px; border-radius: 999px; background: var(--secondary); }
+.dock-sep { align-self: center; width: 1px; height: 40px; margin: 0 4px; background: var(--border); }
+.nav-tiny { display: none; }
+.app-main { padding-bottom: 120px; }
+.tray-dock { bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+.with-sidebar .tray-dock { bottom: 16px; }
+/* Sem mouse (toque) ou tela estreita não existe balão: o nome fica sempre escrito. */
+@media (hover: none), (max-width: 767px) {
+  .dock-label { position: static; transform: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 2px 0 0; border: 0; background: transparent; box-shadow: none; font-size: .75rem; opacity: 1; }
+  .dock-item { width: 68px; }
+  .dock-item.is-active .dock-label { color: var(--primary); }
+  .tray-dock { bottom: calc(116px + env(safe-area-inset-bottom, 0px)); }
+  .app-main { padding-bottom: 132px; }
+}
+@media (max-width: 767px) {
+  .dock { width: auto; left: 8px; right: 8px; gap: 0; padding-inline: 4px; }
+  .dock-item { flex: 1 1 0; width: auto; min-width: 0; }
+  .dock-sep { display: none; }
+}
+/* Painel do serviço e avisos terminam acima do dock. */
+@media (min-width: 768px) { .app-frame:not(.with-sidebar) .order-peek { max-height: calc(100dvh - 188px); } }
+:root:has(.dock) .toaster { bottom: calc(108px + env(safe-area-inset-bottom, 0px)); }
+@media (hover: none), (max-width: 767px) { :root:has(.dock) .toaster { bottom: calc(124px + env(safe-area-inset-bottom, 0px)); } .dock-label { white-space: normal; overflow-wrap: anywhere; text-align: center; line-height: 1.2; } }
+/* Texto ampliado no celular: o dock quebra em duas linhas em vez de cortar os nomes. */
+@media (max-width: 767px) {
+  html[data-text-size]:not([data-text-size="default"]) .dock { flex-wrap: wrap; justify-content: center; row-gap: 10px; }
+  html[data-text-size]:not([data-text-size="default"]) .dock-item { flex: 0 0 33%; }
+  html[data-text-size]:not([data-text-size="default"]) .app-main { padding-bottom: 240px; }
+  html[data-text-size]:not([data-text-size="default"]) .tray-dock { bottom: calc(224px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 640px) { .dock-label .nav-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .dock-label .nav-tiny { display: inline; } }
+@media (prefers-reduced-motion: reduce) { .dock-item, .dock-tile, .dock-label { transition: none; } }
+@media (forced-colors: active) { .dock::before, .dock-item .dock-tile { border: 1px solid CanvasText; } .dock-item.is-active::after { background: Highlight; } }

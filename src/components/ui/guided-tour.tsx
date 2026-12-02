@@ -82,7 +82,7 @@ export function GuidedTour({ id, steps, delay = 500 }: { id: string; steps: Tour
     const r = el?.getBoundingClientRect();
     const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     const visible = !!r && r.top >= header && r.bottom <= window.innerHeight * 0.6;
-    const fixed = !!el?.closest(".island-header");
+    const fixed = !!el?.closest(".island-header, .dock");
     // "start" respeita o scroll-padding da ilha e deixa espaço para o balão embaixo.
     if (!visible && !fixed) el?.scrollIntoView({ block: "start", inline: "nearest", behavior: reduced ? "auto" : "smooth" });
     const settle = window.setTimeout(() => setSettled(index), visible || fixed || reduced ? 0 : 520);

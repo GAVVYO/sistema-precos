@@ -1,6 +1,6 @@
 "use client";
 
-import { GripHorizontal, PanelTop } from "lucide-react";
+import { GripHorizontal, PanelBottom } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -13,11 +13,11 @@ import { NavPill } from "./nav-pill";
 import { NAV_ICONS } from "./personal-navigation";
 
 /**
- * Menu na lateral (opcional). O menu do topo pode virar uma barra fixa à esquerda
+ * Menu na lateral (opcional). O dock pode virar uma barra fixa à esquerda
  * que empurra a página; a logo "voa" do topo para a barra e estoura ao chegar.
  * Animação: View Transitions API (referências: Arc, Safari 18, Linear). Arrastar é
- * só um atalho: Minha conta e "Posicionar navegação" fazem o mesmo (WCAG 2.5.7).
- * Abaixo de 1100 px vale sempre o menu do topo / barra de baixo.
+ * só um atalho: Minha conta faz o mesmo (WCAG 2.5.7).
+ * Abaixo de 1100 px vale sempre o dock.
  */
 
 export type NavMode = "top" | "side";
@@ -54,7 +54,7 @@ let popOnMount = false;
 /** Troca topo ↔ lateral com a transição animada (quando o navegador suporta e o movimento não está reduzido). */
 export function setNavMode(pref: string, mode: NavMode) {
   const apply = () => {
-    // A posição flutuante antiga não vale mais depois de escolher topo ou lateral.
+    // Apaga a posição da antiga barra flutuante, que não existe mais.
     write(`gavyo:navigation-position:v1:${pref}`, null);
     write(modeKey(pref), mode === "side" ? "side" : null);
   };
@@ -95,7 +95,7 @@ export function SideNavigation({ modules, pref }: { modules: ModuleInfo[]; pref:
 
   return (
     <>
-      {nearTop && <div className="side-dock-top" role="status">Solte para voltar o menu ao topo</div>}
+      {nearTop && <div className="side-dock-top" role="status">Solte para voltar ao dock</div>}
       <aside
         className={cx("side-nav", compact ? "is-compact" : "is-open", dragY !== null && "is-dragging")}
         aria-label="Menu lateral"
@@ -125,8 +125,8 @@ export function SideNavigation({ modules, pref }: { modules: ModuleInfo[]; pref:
           <button
             type="button"
             className="side-grip"
-            aria-label="Voltar o menu para o topo (ou arraste até o topo)"
-            title="Arraste até o topo para voltar o menu para cima"
+            aria-label="Voltar o menu para o dock (ou arraste até o topo)"
+            title="Arraste até o topo para voltar ao dock"
             onPointerDown={(e) => {
               if (e.button !== 0) return;
               grip.current = { id: e.pointerId, y: e.clientY, moved: false };
@@ -167,8 +167,8 @@ export function SideNavigation({ modules, pref }: { modules: ModuleInfo[]; pref:
 
         <div className="side-nav-bottom">
           <button type="button" className="side-nav-tool" onClick={() => setNavMode(pref, "top")}>
-            <PanelTop className="size-4" aria-hidden />
-            <span>{compact ? "Topo" : "Menu no topo"}</span>
+            <PanelBottom className="size-4" aria-hidden />
+            <span>{compact ? "Dock" : "Menu em dock"}</span>
           </button>
         </div>
       </aside>

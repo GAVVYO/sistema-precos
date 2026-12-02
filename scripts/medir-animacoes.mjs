@@ -121,7 +121,7 @@ const CENARIOS = {
       await p.getByRole("menuitem", { name: texto }).click();
       await p.waitForTimeout(1100);
     };
-    await gravar(async () => { await trocar("Menu na lateral"); await trocar("Menu no topo"); });
+    await gravar(async () => { await trocar("Menu na lateral"); await trocar("Menu em dock"); });
   },
   async "tv-parada"(p, gravar) {
     await p.goto(`${URL}/tv`);

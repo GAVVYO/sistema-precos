@@ -85,7 +85,7 @@ export function Toaster() {
       popover="manual"
       role="region"
       aria-label="Avisos"
-      className="fixed inset-auto right-4 bottom-4 m-0 flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-2 overflow-visible border-0 bg-transparent p-0"
+      className="toaster fixed inset-auto right-4 bottom-4 m-0 flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-2 overflow-visible border-0 bg-transparent p-0"
     >
       {list.map((t) => (
         <div

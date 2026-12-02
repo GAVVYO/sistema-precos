@@ -39,7 +39,7 @@ export function AccessibilityControls() {
         <Option title="Reduzir movimento" description="Desativa animações e deslocamentos. O ajuste do seu sistema também é respeitado." checked={preferences.motion === "reduce"} onChange={reduce => update({ motion: reduce ? "reduce" : "system" })} />
         <Option title="Leitura ampliada" description="Mostra o botão Ampliar ao lado de placas, valores e descrições. Também permite selecionar um texto e usar Alt + L." checked={preferences.reading} onChange={reading => update({ reading })} />
       </div>
-      <p className="mt-5 text-sm text-muted">Use Tab para navegar, Enter ou Espaço para ativar e Esc para fechar janelas. Na barra de navegação, use as setas para mover e Home para voltar ao topo.</p>
+      <p className="mt-5 text-sm text-muted">Use Tab para navegar, Enter ou Espaço para ativar e Esc para fechar janelas.</p>
     </Dialog>}
   </>;
 }

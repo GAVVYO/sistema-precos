@@ -2,7 +2,7 @@
 
 Como cada parte da tela funciona hoje. Público: **recepção no balcão e dono**, muitas vezes sem experiência com sistemas. Regra de ouro: o caminho principal é sempre um **botão escrito e visível**; arrastar, atalhos de teclado e recursos "de sistema operacional" são extras, nunca o único caminho.
 
-Estilo assumido (decisão 49): **sistema operacional** — cabeçalho em ilhas de vidro, menu que se move e encaixa, bandeja, mini janela e animações que mostram o que aconteceu.
+Estilo assumido (decisão 49): **sistema operacional** — cabeçalho em ilhas de vidro, dock e menu lateral, bandeja, mini janela e animações que mostram o que aconteceu.
 
 Termos usados na tela (decisão 37): **Serviço** (nunca "OS"), "Serviço nº 11", etapas **Aguardando / Em andamento / Pronto**, botões **Começar / Marcar como pronto / Receber**, "Falta pagar", "Sem internet".
 
@@ -17,25 +17,23 @@ Termos usados na tela (decisão 37): **Serviço** (nunca "OS"), "Serviço nº 11
 
 - Quantas abas aparecem depende da largura: todas a partir de 1100 px, 6 + **Mais** no tablet, 4 + **Mais** no celular. A tela atual nunca vai para o "Mais".
 - A **pílula da aba ativa desliza** até a aba nova (animação 4a).
-- **Minha conta**: nome e cargo, **Menu na lateral / Menu no topo**, **Organizar tela inicial**, **Ver as dicas de novo**, **Sair**.
+- **Minha conta**: nome e cargo, **Menu na lateral / Menu em dock**, **Organizar tela inicial**, **Ver as dicas de novo**, **Sair**.
 - **Sem internet**: aparece o selo "Sem internet" e uma faixa vermelha dizendo o que fica bloqueado (abrir serviço, mudar etapa, receber, estoque). Consultar continua possível.
-- No celular: a linha 1 vira logo + Novo serviço + ícones; a busca vai para uma linha própria; as abas viram barra flutuante embaixo, com ícone e nome.
+- No celular: a linha 1 vira logo + Novo serviço + ícones; a busca vai para uma linha própria; o dock ocupa a largura toda, com ícone e nome.
 
 ![Tela Hoje](imagens/interface/hoje-patio.png)
 
-## 2. Menu: topo, lateral ou flutuante
+## 2. Menu: dock ou lateral
 
 | Posição | Como chegar | Como sair |
 |---|---|---|
-| **Topo** (padrão) | — | — |
-| **Lateral** (a partir de 1100 px) | Arrastar a alça ⋮⋮ do menu até a borda esquerda ("Solte para fixar na lateral") · **Minha conta › Menu na lateral** · alça › **Fixar na lateral** | **Menu no topo** no rodapé da barra · arrastar a alça da barra até o topo · Minha conta |
-| **Flutuante** | Arrastar a alça para o meio da tela · alça › Flutuar à esquerda/direita | Arrastar até o topo · alça › Encaixar no topo · tecla Home |
+| **Dock** (padrão, embaixo) | — | — |
+| **Lateral** (a partir de 1100 px) | **Minha conta › Menu na lateral** | **Menu em dock** no rodapé da barra · arrastar a alça da barra até o topo · Minha conta |
 
 - **Menu lateral**: empurra a página para o lado; fica **recolhido** (ícone com nome curto embaixo, 108 px) e **abre com o mouse por cima** (240 px, por cima do conteúdo, sem empurrar de novo). Fecha ao tirar o mouse; o foco do teclado também abre.
 - Ao fixar na lateral, a **logo voa do topo para a barra e estoura**; a barra desliza e o conteúdo é empurrado (detalhes em [ANIMACOES.md](ANIMACOES.md)).
 - Posição salva por usuário e oficina, neste navegador.
 
-![Arrastando o menu para a lateral](imagens/interface/menu-arrastar.png)
 ![Menu lateral recolhido](imagens/interface/menu-lateral.png)
 ![Menu lateral aberto com o mouse](imagens/interface/menu-lateral-aberto.png)
 

@@ -39,7 +39,7 @@ Nenhuma variável de ambiente é necessária para a demonstração. Veja [.env.e
 4. **Serviços**: clique **Começar** num cartão e veja ele voar até "Em andamento". Clique no cartão para o painel (lance peças com +, clique na mão de obra para digitar) e em **Ver serviço completo** (a janela nasce do cartão): PDF, WhatsApp, Mudar etapa, Cancelar.
 5. **Novo serviço** (topo): tente salvar vazio para ver o que falta; preencha e salve.
 6. Busca no topo: digite uma placa ou nome ("Renata").
-7. **Minha conta › Menu na lateral** (ou arraste a alça ⋮⋮ do menu até a borda esquerda): a logo voa e estoura, a barra empurra a página e abre com o mouse por cima.
+7. **Minha conta › Menu na lateral**: a logo voa e estoura, a barra empurra a página e abre com o mouse por cima.
 8. **Financeiro**, **Agenda**, **Estoque** (Entrada / Saída), **Relatórios** (PDF e Excel), **Configurações** (logo, cores, permissões).
 9. Barra amarela: troque de **oficina** (a cor nova varre a tela) e de **cargo**; em **Opções da demonstração**, simule queda de conexão ou restaure os dados.
 
@@ -48,7 +48,7 @@ Os dados persistem entre recarregamentos (localStorage) até você restaurar a d
 ## Documentação
 
 Comece por aqui:
-- [Guia da interface](docs/INTERFACE.md) — como cada parte da tela funciona hoje (cabeçalho, menu topo/lateral, Hoje, Serviços, Receber, tour, recursos de sistema operacional).
+- [Guia da interface](docs/INTERFACE.md) — como cada parte da tela funciona hoje (cabeçalho, dock/menu lateral, Hoje, Serviços, Receber, tour, recursos de sistema operacional).
 - [Animações](docs/ANIMACOES.md) — catálogo, arquivos e receita para criar novas.
 - [Estado atual e continuidade](docs/ESTADO-ATUAL.md) — o que foi entregue e onde continuar.
 - [Decisões](docs/DECISOES.md) — por que cada escolha foi feita (1–50).

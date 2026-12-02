@@ -149,7 +149,7 @@ A aparência é profissional e objetiva: áreas agrupadas por bordas, texto dire
 **Key Characteristics:**
 - Cards sólidos e cores vinculadas à função.
 - Manrope local e números tabulares nas leituras operacionais.
-- Menu superior com busca global acessível por teclado.
+- Dock embaixo e busca global no topo, acessível por teclado.
 - Estado e próxima ação próximos à OS.
 - Feedback curto, com suporte a movimento reduzido.
 
@@ -318,14 +318,14 @@ O verde padrão passou a #147a3a para manter o contraste sobre a superfície sua
 
 No contraste reforçado, as superfícies são brancas, texto #101827, apoio #26394f, bordas #596a7e, espera #853a04, conclusão #12662e e erro #991b1b. O foco tem 4px. Estados continuam escritos, e cores forçadas do sistema preservam contornos.
 
-O modo ampliado empilha a área de atendimento e remove truncamentos. Tabelas extensas mantêm rolagem local para preservar a leitura de nomes e valores. A navegação por clique, teclado e arraste está descrita em `docs/NAVEGACAO.md`; seu diálogo de posicionamento fica recolhido na alça.
+O modo ampliado empilha a área de atendimento e remove truncamentos. Tabelas extensas mantêm rolagem local para preservar a leitura de nomes e valores. A navegação está descrita em `docs/NAVEGACAO.md`.
 
 ## Atualização — 17/11/2026 (prevalece sobre as seções acima)
 
 Guia completo em `docs/INTERFACE.md`; animações em `docs/ANIMACOES.md`; decisões 37–50 em `docs/DECISOES.md`.
 
 ### Direção: estilo sistema operacional
-Assumido pelo produto (decisão 49): ilhas de vidro funcional, menu que se move e encaixa (topo, lateral, flutuante), bandeja, mini janela, transições que mostram o que aconteceu. Limites: caminho principal sempre escrito e visível; todo gesto tem botão; movimento reduzido desliga animações.
+Assumido pelo produto (decisão 49): ilhas de vidro funcional, dock e menu lateral, bandeja, mini janela, transições que mostram o que aconteceu. Limites: caminho principal sempre escrito e visível; todo gesto tem botão; movimento reduzido desliga animações.
 
 ### Navigation (substitui)
 Cabeçalho em duas linhas: oficina · busca em campo aberto (pílula 46 px) · Novo serviço, Acessibilidade, Avisos e Minha conta com texto; abaixo, abas com nome e **pílula da aba ativa** na cor secundária da oficina, que desliza (420 ms). Menu lateral: cápsula de vidro fixa à esquerda (108 px recolhida, 240 px aberta com o mouse), itens 44 px (52 px recolhidos com nome curto sob o ícone), raio 22 px. Celular: barra flutuante inferior com ícone e nome (12 px).

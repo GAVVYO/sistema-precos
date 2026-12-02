@@ -111,7 +111,7 @@ function WorkshopSettingsForm() {
       <section className="cash-card cfg-block" aria-labelledby="cfg-colors">
         <h2 id="cfg-colors" className="cash-h2">Cores</h2>
         <ColorPick label="Cor dos botões" hint="Botões principais e destaques." value={primary} onChange={setPrimary} presets={PRIMARY_PRESETS} />
-        <ColorPick label="Cor do menu" hint="Item escolhido do menu e as iniciais das pessoas." value={secondary} onChange={setSecondary} presets={MENU_PRESETS} />
+        <ColorPick label="Cor do menu" hint="Marca do item escolhido no menu e as iniciais das pessoas." value={secondary} onChange={setSecondary} presets={MENU_PRESETS} />
         <div className="cfg-preview" aria-label="Como vai ficar">
           <span className="cfg-preview-label">Como vai ficar</span>
           <div className="cfg-preview-bar">

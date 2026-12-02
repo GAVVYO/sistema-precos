@@ -13,7 +13,7 @@ Como usar cada tela: [INTERFACE.md](INTERFACE.md). Animações: [ANIMACOES.md](A
 
 ## Funcionalidades
 
-**Acesso e navegação** — acesso de demonstração (oficina + usuário fictício); cabeçalho em duas linhas com **busca sempre visível**, **Novo serviço**, Acessibilidade, **Avisos** e **Minha conta** escritos; abas sempre com nome (8/6/4 + "Mais" conforme a largura) e pílula que desliza; **menu no topo, flutuante ou na lateral** (empurra a página, abre com o mouse por cima); barra de abas embaixo no celular.
+**Acesso e navegação** — acesso de demonstração (oficina + usuário fictício); cabeçalho em duas linhas com **busca sempre visível**, **Novo serviço**, Acessibilidade, **Avisos** e **Minha conta** escritos; **dock** embaixo (8/6/4 + "Mais" conforme a largura) com lupa, pulo e nome no balão; **menu opcional na lateral** (empurra a página, abre com o mouse por cima).
 
 **Hoje** — primeira tela: **Quem chega hoje** (horário, Próximo/Atrasado/Já chegou, **Chegou: abrir serviço**) e **Quem falta pagar** (**Receber**); abaixo, indicadores, serviços com próxima ação, atividade e alertas de estoque, reorganizáveis em "Organizar tela inicial". Mecânico: "Meus serviços" com Começar / Marcar como pronto. Financeiro: painel próprio.
 

@@ -16,7 +16,7 @@ Reunir serviços (antes chamados de ordens de serviço), clientes, veículos, es
 
 ## Operating Context
 
-Durante o atendimento, entender serviço e pendências rapidamente. Textos pequenos, excesso de elementos e animações demoradas são falhas explicitamente rejeitadas pelo cliente. Menu no topo por padrão; o usuário pode fixá-lo na lateral. Estilo **sistema operacional** assumido (decisão 49), sempre com caminho principal escrito e alternativa ao gesto.
+Durante o atendimento, entender serviço e pendências rapidamente. Textos pequenos, excesso de elementos e animações demoradas são falhas explicitamente rejeitadas pelo cliente. Dock embaixo por padrão; o usuário pode fixar o menu na lateral. Estilo **sistema operacional** assumido (decisão 49), sempre com caminho principal escrito e alternativa ao gesto.
 
 ## Capabilities and Constraints
 

@@ -18,8 +18,11 @@ export function Dialog({
   children,
   footer,
   className,
+  actions,
 }: {
   className?: string;
+  /** Botões extras do título, antes do Fechar. */
+  actions?: ReactNode;
   title: ReactNode;
   subtitle?: ReactNode;
   onClose: () => void;
@@ -73,6 +76,8 @@ export function Dialog({
           <h2 id={titleId} className="text-base font-semibold break-words">{title}</h2>
           {subtitle && <div id={subtitleId} className="mt-0.5 text-sm text-muted">{subtitle}</div>}
         </div>
+        <div className="flex shrink-0 items-center gap-1">
+        {actions}
         <button
           type="button"
           onClick={onClose}
@@ -81,6 +86,7 @@ export function Dialog({
         >
           <X className="size-4" aria-hidden />
         </button>
+        </div>
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">{children}</div>
       {footer && (

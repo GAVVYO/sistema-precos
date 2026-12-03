@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { goTo } from "@/features/settings/open-settings";
 import { useEffect } from "react";
 import { useApp } from "@/app-state/app-context";
 import { runUndo } from "@/components/ui/toast";
@@ -52,7 +53,7 @@ export function GlobalShortcuts() {
         const target = modules.find((m) => GO_KEYS[m.href] === key);
         if (target) {
           e.preventDefault();
-          router.push(target.href);
+          goTo(router, target.href);
         }
         return;
       }

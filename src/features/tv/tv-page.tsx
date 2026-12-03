@@ -2,10 +2,9 @@
 
 import { CalendarClock, CarFront, CheckCircle2, Clock3, Maximize, Minimize, Wrench, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useApp } from "@/app-state/app-context";
 import { BrandMark } from "@/components/ui/brand-mark";
-import { CountUp } from "@/components/ui/count-up";
 import { ORDER_STATUS_LABELS, ORDER_STATUSES } from "@/domain/labels";
 import type { OrderStatus, ServiceOrder } from "@/domain/types";
 import { vehicleLabel } from "@/features/orders/shared";
@@ -20,7 +19,7 @@ import { formatPlate, todayISO } from "@/lib/format";
 
 const PAGE_MS = 10_000;
 const ICON: Record<OrderStatus, typeof Clock3> = { waiting: Clock3, in_progress: Wrench, done: CheckCircle2 };
-const TITLE: Record<OrderStatus, string> = { waiting: "Aguardando", in_progress: "Em andamento", done: "Pronto para retirar" };
+const TITLE: Record<OrderStatus, string> = { waiting: "Esperando começar", in_progress: "Sendo feito", done: "Pronto para retirar" };
 
 /** "Renata Cavalcante Dias" → "Renata D." (privacidade em tela pública). */
 function shortName(full?: string): string {
@@ -43,15 +42,6 @@ function useNow(ms: number) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => { const t = window.setInterval(() => setNow(Date.now()), ms); return () => window.clearInterval(t); }, [ms]);
   return now;
-}
-
-function Tile({ status, icon, label, value }: { status: string; icon: ReactNode; label: string; value: number }) {
-  return (
-    <div className="tv-tile" data-status={status}>
-      <span className="tv-tile-label">{icon}{label}</span>
-      <span className="tv-tile-value"><CountUp value={value} duration={900} /></span>
-    </div>
-  );
 }
 
 export function TvPage() {
@@ -169,13 +159,6 @@ export function TvPage() {
         </div>
       </header>
 
-      <section className="tv-tiles" aria-label="Resumo">
-        <Tile status="waiting" icon={<Clock3 aria-hidden />} label="Aguardando" value={columns.waiting.length} />
-        <Tile status="in_progress" icon={<Wrench aria-hidden />} label="Em andamento" value={columns.in_progress.length} />
-        <Tile status="done" icon={<CheckCircle2 aria-hidden />} label="Prontos para retirar" value={columns.done.length} />
-        <Tile status="arrivals" icon={<CalendarClock aria-hidden />} label="Chegam hoje" value={arrivals.length} />
-      </section>
-
       <main ref={board} className="tv-board">
         {ORDER_STATUSES.map((s) => {
           const Icon = ICON[s];
@@ -210,7 +193,7 @@ export function TvPage() {
       </main>
 
       <footer className="tv-foot">
-        <span className="tv-foot-label"><CalendarClock aria-hidden />Próximos horários</span>
+        <span className="tv-foot-label"><CalendarClock aria-hidden />Próximos horários{arrivals.length > 0 && ` (${arrivals.length})`}</span>
         <div className="tv-ticker">
           {arrivals.length === 0 ? <span>Nenhum outro horário marcado hoje</span> : arrivals.map((a) => <span key={a.id}><b>{a.time}</b> {shortName(a.customerName)} · {a.model}</span>)}
         </div>

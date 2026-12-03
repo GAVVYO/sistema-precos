@@ -14,6 +14,7 @@ import { ConfirmDialog } from "@/components/ui/dialog";
 import { Button, cx, EmptyState } from "@/components/ui/primitives";
 import { PersonalNavigation } from "./personal-navigation";
 import { OrderSearch } from "./order-search";
+import { SettingsWindowHost } from "@/features/settings/settings-window";
 import { GlobalShortcuts } from "./global-shortcuts";
 import { TrayDock, TrayProvider } from "./tray";
 import { PipProvider } from "./pip";
@@ -211,7 +212,7 @@ function Notifications() {
   }
   if (can("os.view") && active("orders")) {
     const n = view.orders.filter((o) => !o.cancelledAt && o.status === "waiting" && o.mechanicId === user.id).length;
-    if (n) items.push({ icon: <Wrench className="size-4 text-muted" aria-hidden />, text: `${n} ${n === 1 ? "serviço aguardando" : "serviços aguardando"} você`, href: "/ordens" });
+    if (n) items.push({ icon: <Wrench className="size-4 text-muted" aria-hidden />, text: `${n} ${n === 1 ? "serviço esperando" : "serviços esperando"} você`, href: "/ordens" });
   }
 
   return (
@@ -445,6 +446,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       {!nav.side && <PersonalNavigation modules={modules} preferenceKey={pref} />}
       <ConnectionBanner />
       <GlobalShortcuts />
+      {/* Antes do <main>: precisa estar ouvindo quando a rota /configuracoes pedir a janela. */}
+      <SettingsWindowHost />
       <main ref={main} tabIndex={-1} id="conteudo" className="app-main mx-auto w-full max-w-[1600px] flex-1 px-6 py-6">
         <div key={pathname} className="page-enter">{children}</div>
       </main>

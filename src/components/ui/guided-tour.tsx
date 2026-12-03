@@ -186,8 +186,8 @@ export function IllusSequence({ items }: { items: string[] }) {
 export function IllusDrag() {
   return (
     <div className="illus-drag">
-      <span className="illus-col">Aguardando</span>
-      <span className="illus-col">Em andamento</span>
+      <span className="illus-col">Esperando começar</span>
+      <span className="illus-col">Sendo feito</span>
       <span className="illus-card"><span /><span /></span>
       <span className="illus-hand" />
     </div>

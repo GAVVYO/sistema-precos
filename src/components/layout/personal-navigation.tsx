@@ -3,7 +3,8 @@
 import { BarChart3, Boxes, CalendarDays, CircleDollarSign, ClipboardList, LayoutDashboard, Settings2, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { FocusEvent, PointerEvent, MouseEvent, useRef, useSyncExternalStore } from "react";
+import { goTo } from "@/features/settings/open-settings";
+import { FocusEvent, PointerEvent, MouseEvent, useEffect, useRef, useSyncExternalStore } from "react";
 import { magnify } from "./dock-math";
 import { cx } from "@/components/ui/primitives";
 import { MoreMenu } from "@/components/ui/more-menu";
@@ -20,7 +21,7 @@ const visibleFor = () => (typeof window === "undefined" ? 6 : window.matchMedia(
 const subscribeWidth = (cb: () => void) => { const lists = WIDTHS.map((q) => window.matchMedia(q)); lists.forEach((l) => l.addEventListener("change", cb)); return () => lists.forEach((l) => l.removeEventListener("change", cb)); };
 
 /** Cores provisórias dos ícones, até existirem os ícones definitivos. */
-const TILES: Record<string, string> = { dashboard: "#2f7cf6", orders: "#f59e0b", stock: "#8b5cf6", finance: "#10b981", schedule: "#ef4444", customers: "#06b6d4", reports: "#ec4899", settings: "#64748b" };
+export const TILES: Record<string, string> = { dashboard: "#2f7cf6", orders: "#f59e0b", stock: "#8b5cf6", finance: "#10b981", schedule: "#ef4444", customers: "#06b6d4", reports: "#ec4899", settings: "#64748b" };
 export const NAV_ICONS = { dashboard: LayoutDashboard, orders: ClipboardList, stock: Boxes, finance: CircleDollarSign, schedule: CalendarDays, customers: Users, reports: BarChart3, settings: Settings2 };
 const subscribe = (cb: () => void) => { window.addEventListener("gavyo-navigation", cb); window.addEventListener("storage", cb); return () => { window.removeEventListener("gavyo-navigation", cb); window.removeEventListener("storage", cb); }; };
 
@@ -44,6 +45,31 @@ export function PersonalNavigation({ modules, preferenceKey }: { modules: Module
   }
   const dock = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
+  // O dock sai da frente ao rolar para baixo; volta ao rolar para cima, no começo ou fim da página e com o mouse na borda de baixo.
+  useEffect(() => {
+    let last = window.scrollY, height = 0;
+    const hide = (on: boolean) => dock.current?.toggleAttribute("data-hidden", on);
+    const onScroll = () => {
+      const y = window.scrollY;
+      const total = document.documentElement.scrollHeight;
+      // O cabeçalho encolhe ao rolar e o navegador corrige a posição: isso não é a pessoa rolando.
+      const reflow = height !== 0 && total !== height;
+      height = total;
+      if (y < 64 || y + window.innerHeight >= total - 8) hide(false);
+      else if (!reflow) {
+        if (y < last - 6) hide(false);
+        else if (y > last + 6) hide(true);
+        else return;
+      }
+      last = y;
+    };
+    const onMove = (e: globalThis.PointerEvent) => { if (e.pointerType === "mouse" && e.clientY > window.innerHeight - 24) hide(false); };
+    hide(false);
+    height = document.documentElement.scrollHeight;
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("pointermove", onMove); };
+  }, [pathname]);
   /** Aplica a lupa centrada em x (px da janela); null volta ao repouso. Escreve direto no DOM: um render por pixel travaria. */
   const zoom = (x: number | null) => {
     const root = dock.current;
@@ -76,7 +102,7 @@ export function PersonalNavigation({ modules, preferenceKey }: { modules: Module
       const active = activeOf(item.href);
       const Icon = NAV_ICONS[item.key];
       const label = SHORT[item.key] ?? item.label;
-      return <Link key={item.key} href={item.href} className={cx("dock-item", active && "is-active")} data-tour={`nav-${item.key}`} aria-current={active ? "page" : undefined} title={label !== item.label ? item.label : undefined} onClick={bounce}>
+      return <Link key={item.key} href={item.href} className={cx("dock-item", active && "is-active")} data-tour={`nav-${item.key}`} aria-current={active ? "page" : undefined} title={label !== item.label ? item.label : undefined} onClick={bounce} aria-haspopup={item.key === "settings" ? "dialog" : undefined}>
         <span className="dock-tile" style={{ backgroundColor: TILES[item.key] }}><Icon aria-hidden /></span>
         <span className="dock-label">{TINY[item.key] ? <><span className="nav-full">{label}</span><span className="nav-tiny" aria-hidden>{TINY[item.key]}</span></> : label}</span>
       </Link>;
@@ -84,7 +110,7 @@ export function PersonalNavigation({ modules, preferenceKey }: { modules: Module
     {more.length > 0 && <>
       <span className="dock-sep" aria-hidden />
       <div className="dock-item dock-more">
-        <MoreMenu label="Mais módulos" className="dock-tile" items={more.map((m) => { const Icon = NAV_ICONS[m.key]; return { label: m.label, icon: <Icon size={16} />, onSelect: () => router.push(m.href) }; })} />
+        <MoreMenu label="Mais módulos" className="dock-tile" items={more.map((m) => { const Icon = NAV_ICONS[m.key]; return { label: m.label, icon: <Icon size={16} />, onSelect: () => goTo(router, m.href) }; })} />
         <span className="dock-label" aria-hidden>Mais</span>
       </div>
     </>}

@@ -17,7 +17,7 @@ import type { Receivable } from "@/services/finance";
 
 /**
  * Caixa do Financeiro (decisão 81, direção B escolhida pelo usuário):
- * três abas grandes (Entrou · Saiu · Falta receber) como as de Serviços; uma
+ * três abas grandes (Falta receber · Entrou · Saiu; abre em Falta receber quando há quem deva) como as de Serviços; uma
  * frase com o que sobrou; o calendário do mês pintado pelo valor de cada dia
  * (tocar num dia mostra o que aconteceu e a semana dele). Ícones Phosphor
  * duotone, nada de emoji.
@@ -46,7 +46,8 @@ export function CashView({ period, receivedCents, expensesCents, receivables, on
   onReceive: (r: Receivable) => void;
 }) {
   const { view, can, online, customerOf, vehicleOf, openOrder } = useApp();
-  const [kind, setKind] = useState<Kind>("income");
+  // Receber é a prioridade: se alguém está devendo, a tela já abre na lista com o botão Receber.
+  const [kind, setKind] = useState<Kind>(receivables.length ? "receivable" : "income");
   const today = todayISO();
   const last = period.to > today ? today : period.to;
 
@@ -75,9 +76,9 @@ export function CashView({ period, receivedCents, expensesCents, receivables, on
   return (
     <div className="cash">
       <div role="tablist" aria-label="O que ver" className="cash-tabs">
+        <CashTab k="receivable" on={kind === "receivable"} onSelect={switchKind} icon={<ClockCountdown weight="bold" />} label="Falta receber" value={receivables.reduce((s, r) => s + r.amountCents, 0) as Cents} count={receivables.length} />
         <CashTab k="income" on={kind === "income"} onSelect={switchKind} icon={<TrayArrowDown weight="bold" />} label="Entrou" value={receivedCents} count={incomes.length} />
         <CashTab k="expense" on={kind === "expense"} onSelect={switchKind} icon={<TrayArrowUp weight="bold" />} label="Saiu" value={expensesCents} count={expenses.length} />
-        <CashTab k="receivable" on={kind === "receivable"} onSelect={switchKind} icon={<ClockCountdown weight="bold" />} label="Falta receber" value={receivables.reduce((s, r) => s + r.amountCents, 0) as Cents} count={receivables.length} />
       </div>
 
       <p className="cash-say">

@@ -164,8 +164,8 @@ function sinceDay(at: string): string {
 }
 
 const STAGE_META: Record<OrderStatus, { label: string; empty: string; emptyText: string; icon: typeof Wrench }> = {
-  waiting: { label: "Aguardando", empty: "Nenhum carro esperando", emptyText: "Quando um carro chegar, ele entra aqui até alguém começar.", icon: HourglassMedium },
-  in_progress: { label: "Em andamento", empty: "Nenhum carro sendo feito", emptyText: "Clique em Começar num carro de Aguardando.", icon: Wrench },
+  waiting: { label: "Esperando começar", empty: "Nenhum carro esperando", emptyText: "Quando um carro chegar, ele entra aqui até alguém começar.", icon: HourglassMedium },
+  in_progress: { label: "Sendo feito", empty: "Nenhum carro sendo feito", emptyText: "Clique em Começar num carro de Esperando começar.", icon: Wrench },
   done: { label: "Pronto", empty: "Nenhum carro pronto", emptyText: "Quando terminar um serviço, clique em Marcar como pronto.", icon: SealCheck },
 };
 
@@ -389,13 +389,13 @@ export function OrdersPage() {
             {
               target: ".stage-tabs",
               title: "Uma tela para cada etapa",
-              body: <p>Toque em <strong>Aguardando</strong>, <strong>Em andamento</strong> ou <strong>Pronto</strong> para ver só os carros daquela etapa. O número mostra quantos tem.</p>,
-              illustration: <IllusSequence items={["Aguardando", "Em andamento", "Pronto"]} />,
+              body: <p>Toque em <strong>Esperando começar</strong>, <strong>Sendo feito</strong> ou <strong>Pronto</strong> para ver só os carros daquela etapa. O número mostra quantos tem.</p>,
+              illustration: <IllusSequence items={["Esperando começar", "Sendo feito", "Pronto"]} />,
             },
             {
               target: ".svc-list [data-tour=next-step]",
               title: "Este botão faz o próximo passo",
-              body: <p>Cada carro passa por Aguardando, Em andamento e Pronto. O botão do cartão muda sozinho: <strong>Começar</strong>, depois <strong>Marcar como pronto</strong> e, no fim, <strong>Receber</strong>.</p>,
+              body: <p>Cada carro passa por Esperando começar, Sendo feito e Pronto. O botão do cartão muda sozinho: <strong>Começar</strong>, depois <strong>Marcar como pronto</strong> e, no fim, <strong>Receber</strong>.</p>,
               illustration: <IllusSequence items={["Começar", "Marcar como pronto", "Receber"]} />,
             },
             {

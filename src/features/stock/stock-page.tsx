@@ -1,7 +1,7 @@
 "use client";
 
 import { ChoiceGroup, MoreDetails } from "@/components/ui/choice";
-import { ArrowLeftRight, Boxes, ClipboardCheck, PackageMinus, PackagePlus, Pencil, Plus, SearchX } from "lucide-react";
+import { ArrowLeftRight, Boxes, ChevronRight, ClipboardCheck, PackageMinus, PackagePlus, Pencil, Plus, SearchX } from "lucide-react";
 import { Camera, Car, Disc, Drop, Engine, Funnel, Lightning, MagnifyingGlass, Package, Prohibit, Warning } from "@phosphor-icons/react";
 import { shrinkPhoto } from "@/features/orders/order-photos";
 import { useState } from "react";
@@ -149,7 +149,7 @@ const DEFAULT_REASONS = new Set(["Peça chegou", "Peça saiu", "Contagem do esto
 
 /**
  * Estoque (decisão 88, auditoria leiga G2–G4): três abas grandes como no Caixa,
- * uma busca, tipos em botões e peças em cartões ("Filtro de óleo · 21 unidades ·
+ * uma busca, tipo num seletor e peças em lista compacta ("Filtro de óleo · 21 unidades ·
  * Tem"). Tocar na peça abre a ficha com "Chegou mais / Saiu / Contei".
  * O histórico vira "O que aconteceu", em lista.
  */
@@ -203,10 +203,10 @@ export function StockPage() {
               <MagnifyingGlass size={20} aria-hidden />
               <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Nome ou código da peça" aria-label="Procurar peça" />
             </label>
-            <div className="stk-cats" role="group" aria-label="Tipo de peça">
-              <button type="button" aria-pressed={!category} onClick={() => setCategory("")}>Todos os tipos</button>
-              {categories.map((c) => <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(category === c ? "" : c)}>{c}</button>)}
-            </div>
+            <Select className="stk-type" value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Tipo de peça">
+              <option value="">Todos os tipos</option>
+              {categories.map((c) => <option key={c} value={c}>{c}</option>)}
+            </Select>
           </div>
 
           {view.parts.length === 0 ? (
@@ -215,18 +215,17 @@ export function StockPage() {
             <EmptyState icon={<SearchX className="size-8" aria-hidden />} title={sit === "out" ? "Nenhuma peça acabou" : sit === "low" ? "Nenhuma peça acabando" : "Nenhuma peça encontrada"} description={q || category ? "Confira o nome ou troque o tipo de peça." : "Ótimo sinal."} />
           ) : (
             <>
-              <ul className="stk-grid">
-                {partsPager.items.map((p, i) => {
+              <ul className="stk-list">
+                {partsPager.items.map((p) => {
                   const s = partSituation(p);
                   return (
-                    <li key={p.id} style={{ "--i": i } as React.CSSProperties}>
-                      <button type="button" className="stk-card" data-sit={s} onClick={() => setOpenPart(p.id)}>
+                    <li key={p.id}>
+                      <button type="button" className="stk-row" data-sit={s} onClick={() => setOpenPart(p.id)}>
                         <span className="stk-pic"><PartPic part={p} /></span>
-                        <span className="stk-cat">{p.category}</span>
-                        <span className="stk-name">{p.name}</span>
+                        <span className="stk-id"><span className="stk-name">{p.name}</span><span className="stk-cat">{p.category}</span></span>
                         <span className="stk-qty"><strong>{p.quantity}</strong> {p.quantity === 1 ? "unidade" : "unidades"}</span>
-                        <span className="stk-level" aria-hidden><span style={{ "--w": Math.min(1, p.quantity / Math.max(1, p.minQuantity * 3)) } as React.CSSProperties} /></span>
-                        <span className="stk-sit">{SIT_WORD[s]}{s !== "ok" && <small> · avisa com {p.minQuantity}</small>}</span>
+                        <span className="stk-sit">{SIT_WORD[s]}{s !== "ok" && <small>avisa com {p.minQuantity}</small>}</span>
+                        <ChevronRight className="stk-go" aria-hidden />
                       </button>
                     </li>
                   );

@@ -118,8 +118,8 @@ export function OrderDetailsDialog({ orderId, onClose }: { orderId: ID; onClose:
   const mechanicName = userOf(order.mechanicId)?.name;
   const paidStep = situation === "paid" || situation === "free";
   const steps: { key: OrderStatus | "paid"; label: string; Icon: typeof Wrench }[] = [
-    { key: "waiting", label: "Aguardando", Icon: HourglassMedium },
-    { key: "in_progress", label: "Em andamento", Icon: Wrench },
+    { key: "waiting", label: "Esperando começar", Icon: HourglassMedium },
+    { key: "in_progress", label: "Sendo feito", Icon: Wrench },
     { key: "done", label: "Pronto", Icon: SealCheck },
     { key: "paid", label: "Pago", Icon: Money },
   ];

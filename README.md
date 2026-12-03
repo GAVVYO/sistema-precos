@@ -36,7 +36,7 @@ Nenhuma variável de ambiente é necessária para a demonstração. Veja [.env.e
 1. Entre como **Carlos Henrique Lima (Proprietário)** na *Oficina Modelo Passaré*. A primeira tela é **Hoje**, com um tour de 3 passos.
 2. Em **Quem chega hoje**, clique **Chegou: abrir serviço**: o Novo serviço abre preenchido pelo agendamento.
 3. Em **Quem falta pagar**, clique **Receber**: escolha a forma (o desenho muda), em Dinheiro digite quanto o cliente entregou e veja o troco; **Recebi R$ …** comemora e a linha sai da lista.
-4. **Serviços**: clique **Começar** num cartão e veja ele voar até "Em andamento". Clique no cartão para o painel (lance peças com +, clique na mão de obra para digitar) e em **Ver serviço completo** (a janela nasce do cartão): PDF, WhatsApp, Mudar etapa, Cancelar.
+4. **Serviços**: clique **Começar** num cartão e veja ele voar até "Sendo feito". Clique no cartão para o painel (lance peças com +, clique na mão de obra para digitar) e em **Ver serviço completo** (a janela nasce do cartão): PDF, WhatsApp, Mudar etapa, Cancelar.
 5. **Novo serviço** (topo): tente salvar vazio para ver o que falta; preencha e salve.
 6. Busca no topo: digite uma placa ou nome ("Renata").
 7. **Minha conta › Menu na lateral**: a logo voa e estoura, a barra empurra a página e abre com o mouse por cima.

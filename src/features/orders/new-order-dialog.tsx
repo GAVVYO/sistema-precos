@@ -325,7 +325,7 @@ export function NewOrderDialog({ prefill, onClose }: { prefill: NewOrderPrefill;
         return (
           <>
             <div className="wiz-preview" aria-label="Como o serviço vai aparecer no quadro">
-              <span className="wiz-preview-tag"><span className="wiz-dot" />Vai entrar em Aguardando</span>
+              <span className="wiz-preview-tag"><span className="wiz-dot" />Vai entrar em Esperando começar</span>
               <div className="wiz-preview-card">
                 <span className="wiz-preview-top"><b>Serviço novo</b><span>{laborCents === null && partsTotal === 0 ? "Valor a definir" : formatBRL((laborCents ?? 0) + partsTotal)}</span></span>
                 <span className="wiz-preview-name">{who}</span>

@@ -325,7 +325,7 @@ export function cancelOrder(
   const order = getEditable(db, ctx, orderId);
   if (order.paymentId) throw new DomainError("conflict", "Um serviço já pago não pode ser cancelado.");
   if (order.status === "done") {
-    throw new DomainError("conflict", "Volte o serviço para \"Em andamento\" antes de cancelar um serviço pronto.");
+    throw new DomainError("conflict", "Volte o serviço para \"Sendo feito\" antes de cancelar um serviço pronto.");
   }
   const reason = input.reason.trim();
   if (reason.length < 3) throw new DomainError("validation", "Informe o motivo do cancelamento.");

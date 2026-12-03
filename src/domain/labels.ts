@@ -6,8 +6,8 @@ import type {
 } from "./types";
 
 export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
-  waiting: "Aguardando",
-  in_progress: "Em andamento",
+  waiting: "Esperando começar",
+  in_progress: "Sendo feito",
   done: "Pronto",
 };
 

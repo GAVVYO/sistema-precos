@@ -18,8 +18,8 @@ import { useApp } from "@/data/store";
 import { colors, radius, shadow, space, stageColors, type } from "@/theme";
 
 const STEPS = [
-  { key: "waiting", label: "Aguardando", Icon: HourglassMedium },
-  { key: "in_progress", label: "Em andamento", Icon: Wrench },
+  { key: "waiting", label: "Esperando começar", Icon: HourglassMedium },
+  { key: "in_progress", label: "Sendo feito", Icon: Wrench },
   { key: "done", label: "Pronto", Icon: SealCheck },
   { key: "paid", label: "Pago", Icon: Money },
 ] as const;

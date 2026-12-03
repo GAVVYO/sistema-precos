@@ -11,7 +11,7 @@ colors:
   bg: "#f2f4f7"
   surface: "#ffffff"
   text: "#172033"
-  muted: "#536379"
+  muted: "#3f4e63"
   border: "#dee5ed"
   success: "#147a3a"
   success-soft: "#e8f5ec"

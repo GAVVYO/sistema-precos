@@ -17,7 +17,7 @@ Como usar cada tela: [INTERFACE.md](INTERFACE.md). Animações: [ANIMACOES.md](A
 
 **Hoje** — primeira tela: **Quem chega hoje** (horário, Próximo/Atrasado/Já chegou, **Chegou: abrir serviço**) e **Quem falta pagar** (**Receber**); abaixo, indicadores, serviços com próxima ação, atividade e alertas de estoque, reorganizáveis em "Organizar tela inicial". Mecânico: "Meus serviços" com Começar / Marcar como pronto. Financeiro: painel próprio.
 
-**Serviços** — quadro Aguardando / Em andamento / Pronto com botão da próxima etapa no cartão (Começar, Marcar como pronto, Receber); painel lateral (peças com + / −, mão de obra digitável ou arrastando, responsável, Ver serviço completo, mini janela); janela completa (edição, peças com motivo de correção, Mudar etapa, Receber, PDF, WhatsApp, histórico, cancelamento); busca, filtro por data, faixa de responsáveis; seleção múltipla, bandeja, arrastar, ⋯ Mover para; cancelados; desfazer.
+**Serviços** — quadro Esperando começar / Sendo feito / Pronto com botão da próxima etapa no cartão (Começar, Marcar como pronto, Receber); painel lateral (peças com + / −, mão de obra digitável ou arrastando, responsável, Ver serviço completo, mini janela); janela completa (edição, peças com motivo de correção, Mudar etapa, Receber, PDF, WhatsApp, histórico, cancelamento); busca, filtro por data, faixa de responsáveis; seleção múltipla, bandeja, arrastar, ⋯ Mover para; cancelados; desfazer.
 
 **Novo serviço** — busca/cadastro de cliente e carro, o que o cliente pediu, mecânico, mão de obra, peças; obrigatórios conferidos de uma vez, com o campo marcado.
 

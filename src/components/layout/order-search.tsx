@@ -3,6 +3,7 @@
 import { setPageSearch, usePageSearch } from "@/lib/page-search";
 import { Search, ArrowUpRight, X, ArrowRight, Plus, CalendarPlus, User, Package } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
+import { goTo } from "@/features/settings/open-settings";
 import { ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useApp } from "@/app-state/app-context";
 import { QuickOrderAction } from "@/features/orders/quick-order-action";
@@ -73,7 +74,7 @@ export function OrderSearch() {
   const actions = !q ? [] : [
     can("os.create") && active("orders") && { key: "nova-os", words: "novo servico nova os ordem de servico abrir criar", icon: <Plus size={16} />, title: "Novo serviço", hint: <kbd>N</kbd>, disabled: !online, run: () => openNewOrder() },
     can("schedule.manage") && active("schedule") && { key: "novo-agendamento", words: "novo agendamento agenda marcar horario", icon: <CalendarPlus size={16} />, title: "Novo agendamento", disabled: !online, run: () => router.push("/agenda?novo=1") },
-    ...modules.map((m) => ({ key: m.key, words: `ir para ${m.label}`, icon: <ArrowRight size={16} />, title: `Ir para ${m.label}`, hint: GO_KEYS[m.href] ? <><kbd>G</kbd><kbd>{GO_KEYS[m.href]}</kbd></> : undefined, disabled: false, run: () => router.push(m.href) })),
+    ...modules.map((m) => ({ key: m.key, words: `ir para ${m.label}`, icon: <ArrowRight size={16} />, title: `Ir para ${m.label}`, hint: GO_KEYS[m.href] ? <><kbd>G</kbd><kbd>{GO_KEYS[m.href]}</kbd></> : undefined, disabled: false, run: () => goTo(router, m.href) })),
   ].filter((a): a is Exclude<typeof a, false> => !!a && norm(a.words).includes(nq)).slice(0, 4);
   const customers = q.length < 2 || !can("customers.view") || !active("customers") ? [] : view.customers.filter((c) => norm(c.name).includes(nq) || (q.replace(/\D/g, "").length >= 3 && c.phone.includes(q.replace(/\D/g, "")))).slice(0, 3);
   const parts = q.length < 2 || !can("stock.view") || !active("stock") ? [] : view.parts.filter((p) => norm(`${p.name} ${p.code}`).includes(nq)).slice(0, 3);

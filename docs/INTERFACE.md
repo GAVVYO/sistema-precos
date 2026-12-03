@@ -4,7 +4,7 @@ Como cada parte da tela funciona hoje. Público: **recepção no balcão e dono*
 
 Estilo assumido (decisão 49): **sistema operacional** — cabeçalho em ilhas de vidro, dock e menu lateral, bandeja, mini janela e animações que mostram o que aconteceu.
 
-Termos usados na tela (decisão 37): **Serviço** (nunca "OS"), "Serviço nº 11", etapas **Aguardando / Em andamento / Pronto**, botões **Começar / Marcar como pronto / Receber**, "Falta pagar", "Sem internet".
+Termos usados na tela (decisão 37): **Serviço** (nunca "OS"), "Serviço nº 11", etapas **Esperando começar / Sendo feito / Pronto**, botões **Começar / Marcar como pronto / Receber**, "Falta pagar", "Sem internet".
 
 ---
 
@@ -77,7 +77,7 @@ Decisão 58. A tela responde **"que carros estão aqui e o que cada um precisa a
 
 ## 4. Serviços (uma tela por etapa)
 
-Decisão 59. No lugar das três colunas, **três abas grandes**: **Aguardando · Em andamento · Pronto**, cada uma com o número de carros e uma frase ("1 sem ninguém", "2 faltam receber"). ← → trocam de aba pelo teclado.
+Decisão 59. No lugar das três colunas, **três abas grandes**: **Esperando começar · Sendo feito · Pronto**, cada uma com o número de carros e uma frase ("1 sem ninguém", "2 faltam receber"). ← → trocam de aba pelo teclado.
 
 - Clicar no carro abre a **ficha do serviço** (seção 4.1). Não há mais painel lateral.
 - Cada carro é um **cartão branco** no estilo da navegação: placa desenhada, carro · cliente, serviço, nº, responsável e há quanto tempo; à direita o valor, **um botão** (Começar / Marcar como pronto / Receber) e "⋯". 
@@ -87,13 +87,13 @@ Decisão 59. No lugar das três colunas, **três abas grandes**: **Aguardando ·
 - Atalhos que continuam: arrastar (pela alça que aparece ao passar o mouse) e soltar numa aba ou num responsável; selecionar vários (caixinha, X, Ctrl/⌘+clique); bandeja.
 - Abas como o controle segmentado do iPhone: trilho cinza, aba escolhida branca e elevada, número na cor da etapa. Ícones Phosphor duotone: ampulheta, chave inglesa, selo de concluído.
 
-![Serviços — Aguardando](imagens/interface/servicos-aguardando.png)
+![Serviços — Esperando começar](imagens/interface/servicos-aguardando.png)
 ![Serviços — Pronto](imagens/interface/servicos-pronto.png)
 ![Serviços — celular](imagens/interface/servicos-celular.png)
 
 ### 4.1 Ficha do serviço (decisão 60)
 
-- **Cabeçalho**: placa desenhada, carro, cliente, nº e quando abriu, e o **caminho do serviço** (Aguardando → Em andamento → Pronto → Pago). Clicar num passo muda a etapa (mesmas permissões); "Pago" abre o Receber.
+- **Cabeçalho**: placa desenhada, carro, cliente, nº e quando abriu, e o **caminho do serviço** (Esperando começar → Sendo feito → Pronto → Pago). Clicar num passo muda a etapa (mesmas permissões); "Pago" abre o Receber.
 - **Esquerda**: O que fazer (com "Trocar quem faz" na própria ficha), Peças em linhas ("Adicionar ou tirar" abre a busca de peças ali mesmo), O que aconteceu (recolhido).
 - **Direita**: Quanto custa (total grande, mão de obra, peças, "Definir mão de obra", situação do pagamento) e ações escritas: Ligar, Avisar no WhatsApp, Mandar orçamento, Gerar PDF, Cancelar serviço.
 - **Rodapé**: Editar serviço e um botão principal (Começar / Marcar como pronto / Receber R$ X).
@@ -120,7 +120,7 @@ Uma pergunta por vez, em tom de conversa, com etapas de ícone no topo (**Placa 
 3. **De quem é o carro?** (só cliente novo) — o avatar se forma com as iniciais; se o nome já existe, oferece "Já é cliente? Toque no nome"; telefone com DDD.
 4. **O que o cliente pediu?** — texto livre ou blocos com ícone (Troca de óleo, Revisão, Freios…).
 5. **Quem vai fazer o serviço?** — cartões de cada mecânico com "Livre agora / 2 carros agora", ou "Ainda não sei".
-6. **Está tudo certo?** — prévia do cartão que vai entrar em Aguardando, respostas com **Alterar**, e "Mais detalhes (opcional)": mão de obra (**Ainda não sei / Já sei o valor / Não vai cobrar**), peças e observações.
+6. **Está tudo certo?** — prévia do cartão que vai entrar em Esperando começar, respostas com **Alterar**, e "Mais detalhes (opcional)": mão de obra (**Ainda não sei / Já sei o valor / Não vai cobrar**), peças e observações.
 
 Enter continua; **Voltar** sempre visível; o aviso aparece em palavras simples e o cursor volta para o campo. Vindo de **Chegou: abrir serviço**, já começa preenchido.
 
@@ -180,12 +180,12 @@ Balões em sequência ("1 de 5") que escurecem a tela, recortam o elemento e apo
 
 ## 10. Modo TV da parede
 
-**Minha conta › Modo TV da parede** (abre `/tv` em outra aba; ideal num computador ligado à TV da oficina ou da sala de espera). Tela escura de alto contraste que se lê de longe: relógio, 4 números grandes (**Aguardando, Em andamento, Prontos para retirar, Chegam hoje**), quadro com **placa em destaque**, carro, primeiro nome + inicial do sobrenome, mecânico e há quanto tempo está na etapa, e rodapé com os **próximos horários**. Sem valores em reais (tela pública).
+**Minha conta › Modo TV da parede** (abre `/tv` em outra aba; ideal num computador ligado à TV da oficina ou da sala de espera). Tela escura de alto contraste que se lê de longe: relógio, quadro em três colunas (**Esperando começar, Sendo feito, Pronto para retirar**), cada uma com sua contagem no título, e cartões com **placa em destaque**, carro, primeiro nome + inicial do sobrenome, mecânico e há quanto tempo está na etapa, e rodapé com os **próximos horários** e quantos são. Sem valores em reais (tela pública).
 
 - Atualiza sozinho, inclusive quando a recepção mexe em outra aba/janela do mesmo navegador; carro que chega ou muda de etapa brilha por alguns segundos e os números rolam.
 - Cabe na tela que estiver: mede quantos cartões cabem; se tiver mais, troca de página a cada 10 s (pontinhos embaixo).
 - Controles somem com o mouse parado: **Tela cheia (F)** e **Sair da TV (Esc)**.
-- Só mostra "Prontos para retirar" que ainda não foram pagos.
+- Só mostra em "Pronto para retirar" os que ainda não foram pagos.
 
 ![Modo TV](imagens/interface/tv.png)
 
@@ -199,7 +199,7 @@ O Financeiro tem as abas **Caixa** e **Resultados**. Em Resultados: resumo de ca
 
 ![Financeiro › Resultados](imagens/interface/financeiro-resultados.png)
 
-**Caixa (decisões 80–81):** três abas grandes (Entrou · Saiu · Falta receber), a frase com o que sobrou, o calendário do mês pintado pelo valor de cada dia e, ao tocar num dia, o que aconteceu nele e a semana em barras. Falta receber lista quem deve, com Receber.
+**Caixa (decisões 80–81):** três abas grandes (Falta receber · Entrou · Saiu; abre em Falta receber quando há quem deva), a frase com o que sobrou, o calendário do mês pintado pelo valor de cada dia e, ao tocar num dia, o que aconteceu nele e a semana em barras. Falta receber lista quem deve, com Receber.
 
 ![Financeiro › Caixa](imagens/interface/financeiro-caixa.png)
 
@@ -211,7 +211,7 @@ Na ficha do serviço: abas Chegou · Durante · Pronto, "Tirar foto" e visualiza
 
 ## Estoque (decisão 88)
 
-Abas Todas · Está acabando · Acabou, busca e tipos em botões; peças em cartões ("21 unidades · Tem"); a ficha da peça tem Chegou mais / Saiu / Contei. "O que aconteceu" lista as entradas e saídas.
+Abas Todas · Está acabando · Acabou, busca e seletor de tipo; peças em lista compacta ("21 unidades · Tem"); a ficha da peça tem Chegou mais / Saiu / Contei. "O que aconteceu" lista as entradas e saídas.
 
 ![Estoque](imagens/interface/estoque.png)
 
@@ -225,11 +225,9 @@ Abre no Dia: setas, faixa da semana e cada horário como cartão numa linha do t
 
 ![Agenda no Dia](imagens/interface/agenda-dia.png)
 
-## Configurações (decisão 91)
+## Configurações (decisões 91 e 101)
 
-Sua oficina (logo, nome, telefone), Cores em bolinhas com nome e prévia, e O que aparece no menu com chaves de ligar e desligar.
-
-![Configurações](imagens/interface/configuracoes.png)
+Abre numa **janela** por cima da tela atual (dock, menu lateral, busca, G e S ou o endereço /configuracoes). Organizada como as Configurações do Windows: partes à esquerda (Sua oficina, Cores, O que aparece no menu, Funcionários) e opções agrupadas num cartão com divisórias, como nos Ajustes do macOS. Quando há mudança sobe a barra **Você tem mudanças não salvas**, com **Descartar** e **Salvar**; fechar sem salvar pede confirmação. Barra de título com o nome no meio e dois botões quadrados arredondados à direita: Maximizar (não no celular) e Fechar.
 
 ## Serviços: uma busca só (decisão 92)
 
